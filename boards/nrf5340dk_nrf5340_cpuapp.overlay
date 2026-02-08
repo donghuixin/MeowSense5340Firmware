@@ -1,0 +1,48 @@
+/*
+ * Device Tree Overlay for nRF5340DK cpuapp
+ * I2C configuration for KTD2026 LED driver (MDBT53 module)
+ */
+
+#include <zephyr/dt-bindings/i2c/i2c.h>
+
+&pinctrl {
+    i2c1_default: i2c1_default {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SDA, 0, 21)>,
+                    <NRF_PSEL(TWIM_SCL, 0, 24)>;
+        };
+    };
+
+    i2c1_sleep: i2c1_sleep {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SDA, 0, 21)>,
+                    <NRF_PSEL(TWIM_SCL, 0, 24)>;
+            low-power-enable;
+        };
+    };
+};
+
+&i2c1 {
+    status = "okay";
+    pinctrl-0 = <&i2c1_default>;
+    pinctrl-1 = <&i2c1_sleep>;
+    pinctrl-names = "default", "sleep";
+
+    /* KTD2026 RGB LED Driver */
+    ktd2026: ktd2026@30 {
+        compatible = "i2c-device";
+        reg = <0x30>;
+        label = "KTD2026";
+    };
+};
+
+/* P1.05 = ON+BTN (button via Q2 MOSFET, NOT the CD pin!)
+ * P0.17 = CC_#CD (actual BQ25120A CD pin)
+ * CD pin is driven in C code (early_hw_init + main), not via gpio-hog.
+ * OpenEarable configures P1.05 as button input, not output. */
+
+&zephyr_udc0 {
+    cdc_acm_uart0: cdc_acm_uart0 {
+        compatible = "zephyr,cdc-acm-uart";
+    };
+};

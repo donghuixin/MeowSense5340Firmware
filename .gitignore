@@ -1,6 +1,20 @@
 # editors
 *.swp
 *~
+.vscode/
 
 # build
 /build*/
+build_log*.txt
+build_status.txt
+log.log
+
+# factory backup (hex files with sensitive firmware)
+factory_backup/
+
+# large binary files
+*.pdf
+Original_nRF_Connect_Programmer_*.hex
+
+# flash script temp files
+tools/uicr_backup.hex

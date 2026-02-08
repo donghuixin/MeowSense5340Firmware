@@ -1,0 +1,9 @@
+connect
+NRF5340_XXAA_APP
+SWD
+1000
+h
+regs
+mem32 0xE000ED28 4
+g
+exit
